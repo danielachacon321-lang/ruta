@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Escanear Cliente</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+
+<section class="qr">
+
+    <h1>Escanear Código QR</h1>
+
+    <div id="reader"></div>
+
+    <div class="resultado">
+
+        <h2>Información del Cliente</h2>
+
+        <div id="datos">
+            Escanee un código QR...
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+function onScanSuccess(codigo){
+
+fetch("buscarCliente?id="+codigo)
+
+.then(res=>res.json())
+
+.then(cliente=>{
+
+document.getElementById("datos").innerHTML=`
+
+<p><b>ID:</b> ${cliente.id}</p>
+
+<p><b>Nombre:</b> ${cliente.nombre}</p>
+
+<p><b>Teléfono:</b> ${cliente.telefono}</p>
+
+<p><b>Dirección:</b> ${cliente.direccion}</p>
+
+<p><b>Pedido:</b> ${cliente.pedido}</p>
+
+<p><b>Estado:</b> ${cliente.estado}</p>
+
+`;
+
+});
+
+}
+
+new Html5QrcodeScanner(
+"reader",
+{fps:10, qrbox:250}
+).render(onScanSuccess);
+
+</script>
+
+</body>
+</html>

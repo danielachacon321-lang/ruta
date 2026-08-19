@@ -1,0 +1,35 @@
+{
+    "clientes":[
+
+        {
+            "id":"CLI001",
+            "nombre":"Juan Pérez",
+            "telefono":"3004567890",
+            "correo":"juan@gmail.com",
+            "direccion":"Kennedy - Bogotá",
+            "pedido":"PK-1023",
+            "estado":"En camino"
+        },
+
+        {
+            "id":"CLI002",
+            "nombre":"María Rodríguez",
+            "telefono":"3102223344",
+            "correo":"maria@gmail.com",
+            "direccion":"Suba - Bogotá",
+            "pedido":"PK-1024",
+            "estado":"Entregado"
+        },
+
+        {
+            "id":"CLI003",
+            "nombre":"Carlos Gómez",
+            "telefono":"3157788990",
+            "correo":"carlos@gmail.com",
+            "direccion":"Engativá - Bogotá",
+            "pedido":"PK-1025",
+            "estado":"Pendiente"
+        }
+
+    ]
+}
